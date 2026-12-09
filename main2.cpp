@@ -1,4 +1,5 @@
 #include <iostream>
+#include "IntStack.h"
 
 void countdown(int n){
     if(n < 0){              //base case: nothing left to print
@@ -18,10 +19,28 @@ int countNodes(const Node* head){
         return 0;
     }
     return 1 + countNodes(head->next);
+} 
+
+
+void mystery(int n) {
+    if (n <= 0) {
+        std::cout << "* ";
+        return;
+    }
+    std::cout << n << " ";
+    mystery(n - 2);
+    std::cout << n << " ";
+}
+int sum(int n) {
+    if (n == 0) {
+        return 0;
+    }
+    return n + sum(n - 1);
 }
 
 int main(){
-    countdown(5);
+    mystery(14);
+    std::cout << '\n' << sum(6);
     return 0;
 }
 
